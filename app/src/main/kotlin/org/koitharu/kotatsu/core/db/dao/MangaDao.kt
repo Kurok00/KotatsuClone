@@ -28,6 +28,10 @@ abstract class MangaDao {
 	abstract suspend fun findByPublicUrl(publicUrl: String): MangaWithTags?
 
 	@Transaction
+	@Query("SELECT * FROM manga WHERE source = :source AND url = :url LIMIT 1")
+	abstract suspend fun findBySourceAndUrl(source: String, url: String): MangaWithTags?
+
+	@Transaction
 	@Query("SELECT * FROM manga WHERE source = :source")
 	abstract suspend fun findAllBySource(source: String): List<MangaWithTags>
 

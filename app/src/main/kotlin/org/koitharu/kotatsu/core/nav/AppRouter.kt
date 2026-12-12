@@ -25,6 +25,8 @@ import dagger.hilt.android.EntryPointAccessors
 import org.koitharu.kotatsu.BuildConfig
 import org.koitharu.kotatsu.R
 import org.koitharu.kotatsu.alternatives.ui.AlternativesActivity
+import org.koitharu.kotatsu.backups.qr.ui.DirectBackupReceiveActivity
+import org.koitharu.kotatsu.backups.qr.ui.DirectBackupSendActivity
 import org.koitharu.kotatsu.backups.ui.backup.BackupDialogFragment
 import org.koitharu.kotatsu.backups.ui.restore.RestoreDialogFragment
 import org.koitharu.kotatsu.bookmarks.ui.AllBookmarksActivity
@@ -230,6 +232,10 @@ class AppRouter private constructor(
     }
 
     fun openHistory() = startActivity(HistoryActivity::class.java)
+
+    fun openDirectBackupSend() = startActivity(DirectBackupSendActivity::class.java)
+
+    fun openDirectBackupReceive() = startActivity(DirectBackupReceiveActivity::class.java)
 
     fun openFavorites() = startActivity(FavouritesActivity::class.java)
 

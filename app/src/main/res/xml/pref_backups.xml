@@ -16,6 +16,12 @@
         android:summary="@string/restore_summary"
         android:title="@string/restore_backup" />
 
+    <Preference
+        android:key="direct_backup_sync"
+        android:persistent="false"
+        android:summary="@string/direct_backup_send_hint"
+        android:title="@string/direct_backup_sync" />
+
     <PreferenceScreen
         android:fragment="org.koitharu.kotatsu.backups.ui.periodical.PeriodicalBackupSettingsFragment"
         android:key="backup_periodic"

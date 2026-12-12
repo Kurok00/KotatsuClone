@@ -9,7 +9,15 @@
 		android:name="android.permission.FOREGROUND_SERVICE"
 		tools:ignore="ForegroundServicesPolicy" />
 	<uses-permission android:name="android.permission.WAKE_LOCK" />
+	<uses-permission android:name="android.permission.CAMERA" />
 	<uses-permission android:name="android.permission.VIBRATE" />
+
+	<uses-feature
+		android:name="android.hardware.camera.any"
+		android:required="false" />
+	<uses-feature
+		android:name="android.hardware.camera.flash"
+		android:required="false" />
 	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 	<uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 	<uses-permission android:name="android.permission.GET_ACCOUNTS" />
@@ -292,6 +300,12 @@
 		<activity
 			android:name="org.koitharu.kotatsu.scrobbling.discord.ui.DiscordAuthActivity"
 			android:label="@string/discord" />
+		<activity
+			android:name="org.koitharu.kotatsu.backups.qr.ui.DirectBackupSendActivity"
+			android:label="@string/direct_backup_send_title" />
+		<activity
+			android:name="org.koitharu.kotatsu.backups.qr.ui.DirectBackupReceiveActivity"
+			android:label="@string/direct_backup_receive_title" />
 
 		<service
 			android:name="androidx.work.impl.foreground.SystemForegroundService"

@@ -20,8 +20,8 @@ class KotatsuApp : BaseApp() {
 
 	override fun attachBaseContext(base: Context) {
 		super.attachBaseContext(base)
-		enableStrictMode()
 		configureLeakCanary()
+		enableStrictMode()
 	}
 
 	private fun configureLeakCanary() {

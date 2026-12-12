@@ -16,6 +16,7 @@ import org.koitharu.kotatsu.core.exceptions.resolve.SnackbarErrorObserver
 import org.koitharu.kotatsu.core.nav.router
 import org.koitharu.kotatsu.core.prefs.AppSettings
 import org.koitharu.kotatsu.core.ui.BasePreferenceFragment
+import org.koitharu.kotatsu.core.ui.dialog.buildAlertDialog
 import org.koitharu.kotatsu.core.util.ext.observe
 import org.koitharu.kotatsu.core.util.ext.observeEvent
 import org.koitharu.kotatsu.core.util.ext.tryLaunch
@@ -73,6 +74,11 @@ class BackupsSettingsFragment : BasePreferenceFragment(R.string.backup_restore),
                 true
             }
 
+            AppSettings.KEY_DIRECT_BACKUP_SYNC -> {
+                showDirectBackupChooser()
+                true
+            }
+
             else -> super.onPreferenceTreeClick(preference)
         }
     }
@@ -81,6 +87,21 @@ class BackupsSettingsFragment : BasePreferenceFragment(R.string.backup_restore),
         if (result != null) {
             router.showBackupRestoreDialog(result)
         }
+    }
+
+    private fun showDirectBackupChooser() {
+        buildAlertDialog(requireContext()) {
+            setTitle(R.string.direct_backup_sync)
+            setItems(
+                arrayOf(
+                    getString(R.string.direct_backup_send),
+                    getString(R.string.direct_backup_receive),
+                ),
+            ) { _, which ->
+                if (which == 0) router.openDirectBackupSend() else router.openDirectBackupReceive()
+            }
+            setNegativeButton(android.R.string.cancel, null)
+        }.show()
     }
 
     private fun bindPeriodicalBackupSummary() {

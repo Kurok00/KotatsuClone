@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" translatable="false">Kotatsu</string>
+    <string name="app_name" translatable="false">Kotatzu</string>
     <string name="local_storage">Local storage</string>
     <string name="favourites">Favorites</string>
     <string name="history">History</string>
@@ -907,4 +907,29 @@
     <string name="download_default_directory">Default directory for downloading manga</string>
     <string name="private_app_directory_warning">This directory with all data will be deleted if you uninstall the application</string>
     <string name="available_pattern">%1$s available</string>
+
+    <!-- QR history transfer -->
+    <string name="direct_backup_sync">Direct backup sync</string>
+    <string name="direct_backup_send">Send backup to another device</string>
+    <string name="direct_backup_receive">Receive backup from another device</string>
+    <string name="direct_backup_send_title">Send backup directly</string>
+    <string name="direct_backup_receive_title">Receive backup directly</string>
+    <string name="direct_backup_preparing">Preparing backup…</string>
+    <string name="direct_backup_waiting">Scan this QR code on the other Android device</string>
+    <string name="direct_backup_scan_hint">Scan the QR code shown on the other device</string>
+    <string name="direct_backup_confirm_title">Restore backup from the other device?</string>
+    <string name="direct_backup_confirm_message">All app data in the backup will be merged into this device. Settings may be overwritten. Continue only if you trust the other device.</string>
+    <string name="direct_backup_confirm_status">Confirm the restore to continue</string>
+    <string name="direct_backup_transferring">Transferring and restoring backup…</string>
+    <string name="direct_backup_complete">Backup restored successfully</string>
+    <string name="direct_backup_sent">Backup sent successfully</string>
+    <string name="direct_backup_failed">Could not restore the backup. Check that both devices are on the same Wi-Fi network, then scan again.</string>
+    <string name="direct_backup_send_hint">Keep both devices on the same Wi-Fi network</string>
+    <string name="direct_backup_qr_description">QR code for direct backup transfer</string>
+    <string name="qr_camera_permission_title">Camera access required</string>
+    <string name="qr_camera_permission_message">Kotatsu needs the camera to scan QR codes. Nothing is recorded or uploaded.</string>
+    <string name="qr_camera_permission_grant">Allow access</string>
+    <string name="qr_camera_permission_settings">Open settings</string>
+    <string name="qr_camera_unavailable">Camera is not available on this device</string>
+    <string name="qr_retry">Scan again</string>
 </resources>

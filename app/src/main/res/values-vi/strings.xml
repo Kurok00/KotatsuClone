@@ -882,4 +882,29 @@
     <string name="download_default_directory">Đường dẫn mặc định để tải truyện về thiết bị</string>
     <string name="private_app_directory_warning">Đường dẫn này với tất cả dữ liệu của ứng dụng sẽ bị xóa nếu bạn gỡ ứng dụng Kotatsu</string>
     <string name="available_pattern">Hiện có sẵn %1$s</string>
+
+    <!-- QR history transfer -->
+    <string name="direct_backup_sync">Đồng bộ sao lưu trực tiếp</string>
+    <string name="direct_backup_send">Gửi bản sao lưu sang thiết bị khác</string>
+    <string name="direct_backup_receive">Nhận bản sao lưu từ thiết bị khác</string>
+    <string name="direct_backup_send_title">Gửi bản sao lưu trực tiếp</string>
+    <string name="direct_backup_receive_title">Nhận bản sao lưu trực tiếp</string>
+    <string name="direct_backup_preparing">Đang chuẩn bị bản sao lưu…</string>
+    <string name="direct_backup_waiting">Quét mã QR này bằng thiết bị Android kia</string>
+    <string name="direct_backup_scan_hint">Quét mã QR hiển thị trên thiết bị kia</string>
+    <string name="direct_backup_confirm_title">Khôi phục bản sao lưu từ thiết bị kia?</string>
+    <string name="direct_backup_confirm_message">Toàn bộ dữ liệu trong bản sao lưu sẽ được gộp vào thiết bị này. Cài đặt có thể bị ghi đè. Chỉ tiếp tục nếu bạn tin tưởng thiết bị kia.</string>
+    <string name="direct_backup_confirm_status">Xác nhận khôi phục để tiếp tục</string>
+    <string name="direct_backup_transferring">Đang truyền và khôi phục bản sao lưu…</string>
+    <string name="direct_backup_complete">Đã khôi phục bản sao lưu thành công</string>
+    <string name="direct_backup_sent">Đã gửi bản sao lưu thành công</string>
+    <string name="direct_backup_failed">Không thể khôi phục bản sao lưu. Kiểm tra hai thiết bị có cùng mạng Wi-Fi rồi quét lại.</string>
+    <string name="direct_backup_send_hint">Giữ cả hai thiết bị trên cùng một mạng Wi-Fi</string>
+    <string name="direct_backup_qr_description">Mã QR để chuyển bản sao lưu trực tiếp</string>
+    <string name="qr_camera_permission_title">Cần quyền truy cập camera</string>
+    <string name="qr_camera_permission_message">Kotatsu cần camera để quét mã QR. Không có nội dung nào bị ghi lại hay tải lên.</string>
+    <string name="qr_camera_permission_grant">Cho phép truy cập</string>
+    <string name="qr_camera_permission_settings">Mở cài đặt</string>
+    <string name="qr_camera_unavailable">Camera không khả dụng trên thiết bị này</string>
+    <string name="qr_retry">Quét lại</string>
 </resources>
