@@ -23,9 +23,18 @@
 	<dimen name="small_grid_width">92dp</dimen>
 	<dimen name="smaller_grid_width">102dp</dimen>
 	<dimen name="list_footer_height_outer">48dp</dimen>
-	<dimen name="screen_padding">16dp</dimen>
+	<dimen name="screen_padding">20dp</dimen>
+
+	<!-- UI remake tokens -->
+	<dimen name="remake_screen_padding">20dp</dimen>
+	<dimen name="remake_section_spacing">24dp</dimen>
+	<dimen name="remake_card_spacing">12dp</dimen>
+	<dimen name="remake_card_radius">16dp</dimen>
+	<dimen name="remake_button_radius">14dp</dimen>
+	<dimen name="remake_chip_radius">24dp</dimen>
+	<dimen name="remake_min_touch">48dp</dimen>
 	<dimen name="selection_stroke_width">2dp</dimen>
-	<dimen name="list_selector_corner">12dp</dimen>
+	<dimen name="list_selector_corner">16dp</dimen>
 	<dimen name="toolbar_button_margin">10dp</dimen>
 	<dimen name="widget_cover_height">116dp</dimen>
 	<dimen name="widget_cover_width">84dp</dimen>

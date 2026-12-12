@@ -1,5 +1,6 @@
 package org.koitharu.kotatsu.list.ui.model
 
+import org.koitharu.kotatsu.core.ui.model.DateTimeAgo
 import org.koitharu.kotatsu.core.ui.model.MangaOverride
 import org.koitharu.kotatsu.core.ui.widgets.ChipsView
 import org.koitharu.kotatsu.list.domain.ReadingProgress
@@ -16,6 +17,7 @@ data class MangaDetailedListModel(
 	val isFavorite: Boolean,
 	val isSaved: Boolean,
 	val tags: List<ChipsView.ChipModel>,
+	val lastReadAt: DateTimeAgo? = null,
 ) : MangaListModel() {
 
 	override fun getChangePayload(previousState: ListModel): Any? = when {

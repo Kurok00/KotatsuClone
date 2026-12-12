@@ -7,7 +7,7 @@
 
 	<com.google.android.material.card.MaterialCardView
 		android:id="@+id/card_details"
-		style="?materialCardViewFilledStyle"
+		style="@style/Widget.Kotatsu.Card.Remake"
 		android:layout_width="0dp"
 		android:layout_height="0dp"
 		android:layout_marginHorizontal="@dimen/screen_padding"

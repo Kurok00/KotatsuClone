@@ -16,6 +16,7 @@ class TypedListSpacingDecoration(
 	private val spacingNormal =
 		context.resources.getDimensionPixelOffset(R.dimen.list_spacing_normal)
 	private val spacingLarge = context.resources.getDimensionPixelOffset(R.dimen.list_spacing_large)
+	private val spacingCard = context.resources.getDimensionPixelOffset(R.dimen.remake_card_spacing)
 
 	override fun getItemOffsets(
 		outRect: Rect,
@@ -44,8 +45,9 @@ class TypedListSpacingDecoration(
 
 			ListItemType.DOWNLOAD,
 			ListItemType.HINT_EMPTY,
-			ListItemType.MANGA_LIST_DETAILED,
 				-> outRect.set(spacingNormal)
+
+			ListItemType.MANGA_LIST_DETAILED -> outRect.set(spacingCard)
 
 			ListItemType.PAGE_THUMB -> outRect.set(spacingNormal)
 			ListItemType.MANGA_GRID -> outRect.set(0)

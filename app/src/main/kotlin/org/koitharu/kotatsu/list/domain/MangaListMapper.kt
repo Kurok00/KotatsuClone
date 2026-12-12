@@ -9,11 +9,13 @@ import androidx.collection.ScatterSet
 import dagger.Reusable
 import dagger.hilt.android.qualifiers.ApplicationContext
 import org.koitharu.kotatsu.R
+import org.koitharu.kotatsu.core.model.MangaHistory
 import org.koitharu.kotatsu.core.parser.MangaDataRepository
 import org.koitharu.kotatsu.core.prefs.AppSettings
 import org.koitharu.kotatsu.core.prefs.ListMode
 import org.koitharu.kotatsu.core.ui.model.MangaOverride
 import org.koitharu.kotatsu.core.ui.widgets.ChipsView
+import org.koitharu.kotatsu.core.util.ext.calculateTimeAgo
 import org.koitharu.kotatsu.favourites.domain.FavouritesRepository
 import org.koitharu.kotatsu.history.data.HistoryRepository
 import org.koitharu.kotatsu.list.ui.model.MangaCompactListModel
@@ -70,12 +72,14 @@ class MangaListMapper @Inject constructor(
 	suspend fun toListModel(
 		manga: Manga,
 		mode: ListMode,
+		history: MangaHistory? = null,
 		@Flags flags: Int = DEFAULTS,
 	): MangaListModel = toListModelImpl(
 		manga = manga,
 		mode = mode,
 		options = getOptions(flags),
 		override = dataRepository.getOverride(manga.id),
+		history = history,
 	)
 
 	suspend fun toFeedItem(logItem: TrackingLogItem) = FeedItem(
@@ -109,6 +113,7 @@ class MangaListMapper @Inject constructor(
 		manga: Manga,
 		@Options options: Int,
 		override: MangaOverride?,
+		history: MangaHistory?,
 	) = MangaDetailedListModel(
 		subtitle = manga.altTitles.firstOrNull(),
 		manga = manga,
@@ -118,6 +123,7 @@ class MangaListMapper @Inject constructor(
 		isFavorite = isFavorite(manga.id, options),
 		isSaved = isSaved(manga.id, options),
 		tags = mapTags(manga.tags),
+		lastReadAt = history?.updatedAt?.let { calculateTimeAgo(it) },
 	)
 
 	private suspend fun toGridModel(
@@ -138,9 +144,10 @@ class MangaListMapper @Inject constructor(
 		mode: ListMode,
 		@Options options: Int,
 		override: MangaOverride?,
+		history: MangaHistory? = null,
 	): MangaListModel = when (mode) {
 		ListMode.LIST -> toCompactListModel(manga, options, override)
-		ListMode.DETAILED_LIST -> toDetailedListModel(manga, options, override)
+		ListMode.DETAILED_LIST -> toDetailedListModel(manga, options, override, history)
 		ListMode.GRID -> toGridModel(manga, options, override)
 	}
 
